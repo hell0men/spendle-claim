@@ -6,7 +6,9 @@ Claim Pendle sPENDLE rewards on Ethereum mainnet, then optionally swap selected 
 
 ## Live Demo
 
-Live URL: _added after deployment_
+Live URL: [https://spendle-claim.vercel.app](https://spendle-claim.vercel.app)
+
+Source: [https://github.com/hell0men/spendle-claim](https://github.com/hell0men/spendle-claim)
 
 ## What It Does
 
