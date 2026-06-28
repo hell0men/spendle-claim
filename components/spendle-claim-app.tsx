@@ -4,6 +4,8 @@ import { ConnectKitButton } from 'connectkit'
 import {
   AlertTriangle,
   CheckCircle2,
+  ExternalLink,
+  Github,
   Loader2,
   RefreshCcw,
   Send,
@@ -98,6 +100,7 @@ type StepStatus = 'idle' | 'loading' | 'success' | 'error'
 const DEFAULT_TARGET = PENDLE_ADDRESS
 const SPENDLE_SYMBOL = 'spendle'
 const APPROVAL_BUFFER_MULTIPLIER = 4n
+const GITHUB_URL = 'https://github.com/hell0men/spendle-claim'
 
 function atomicBatchSupported(capabilities: unknown) {
   const byChain = capabilities as
@@ -196,6 +199,8 @@ export function SpendleClaimApp() {
   const targetSymbol =
     TARGET_TOKENS.find((token) => isSameAddress(token.address, targetToken))
       ?.symbol ?? shortAddress(targetToken)
+  const deploymentUrl =
+    typeof window === 'undefined' ? 'https://spendle-claim.vercel.app' : window.location.origin
 
   const loadRewards = useCallback(async () => {
     if (!address || !publicClient) {
@@ -439,7 +444,29 @@ export function SpendleClaimApp() {
               sPENDLE Claim & Swap
             </h1>
           </div>
-          <ConnectKitButton />
+          <div className="flex flex-col items-start gap-3 sm:items-end">
+            <ConnectKitButton />
+            <div className="flex flex-wrap gap-2 text-xs font-semibold text-slate-600">
+              <a
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 transition hover:border-slate-500 hover:text-ink"
+                href={deploymentUrl}
+                rel="noreferrer"
+                target="_blank"
+              >
+                <ExternalLink className="h-3.5 w-3.5" />
+                Live deploy
+              </a>
+              <a
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 transition hover:border-slate-500 hover:text-ink"
+                href={GITHUB_URL}
+                rel="noreferrer"
+                target="_blank"
+              >
+                <Github className="h-3.5 w-3.5" />
+                GitHub source
+              </a>
+            </div>
+          </div>
         </header>
 
         <section className="grid gap-4 lg:grid-cols-[1fr_360px]">
